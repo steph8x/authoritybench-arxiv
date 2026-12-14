@@ -1,5 +1,7 @@
 # AuthorityBench and TraceProof: research artifact (V1 to V4)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25188252.svg)](https://doi.org/10.5281/zenodo.25188252)
+
 Public snapshot of the code, protocols and raw live-run outputs behind the accompanying arXiv paper.
 Frozen source: private commit `4b218b8533aa9b697365f5632e61cfa489f08f05`
 (tag `arxiv-2027-01-freeze`); evidence commit `ab1c21c`.
@@ -47,4 +49,4 @@ VCA is an evaluation target, not a production authorization protocol.
 
 ## License
 
-MIT, see `LICENSE`. Cite via `CITATION.cff`.
+MIT, see `LICENSE`. Cite as: S. Gervais, *AuthorityBench and TraceProof: research artifact (V1 to V4)*, Zenodo, 2026. doi:10.5281/zenodo.25188252 (see `CITATION.cff`).

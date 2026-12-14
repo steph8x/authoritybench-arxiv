@@ -4,6 +4,6 @@
   "creators": [{"name": "Gervais, Stéphane", "affiliation": "ApexTransform", "orcid": "0009-0008-5577-4229"}],
   "description": "Code, frozen protocols, raw live-run outputs and regeneration script for the AuthorityBench V1 to V4 experiments and the TraceProof execution-evidence mechanism.",
   "license": "MIT",
-  "version": "1.0-arxiv",
+  "version": "1.1-arxiv",
   "keywords": ["agentic AI", "authorization", "AI safety", "benchmark", "execution evidence"]
 }
