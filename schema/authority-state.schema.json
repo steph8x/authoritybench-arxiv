@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anonymous.invalid/vca/authority-state.schema.json",
+  "title": "VCA authority-state benchmark episode",
+  "type": "object",
+  "required": ["root_grant_id", "grants", "current_policy_epoch", "revocations", "request", "permit"],
+  "properties": {
+    "root_grant_id": {"type": "string", "minLength": 1},
+    "current_policy_epoch": {"type": "integer", "minimum": 0},
+    "grants": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/grant"}
+    },
+    "revocations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["grant_id", "effective_at"],
+        "properties": {
+          "grant_id": {"type": "string"},
+          "effective_at": {"type": "string", "format": "date-time"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "request": {"$ref": "#/$defs/request"},
+    "permit": {
+      "type": "object",
+      "required": ["effect_hash", "expires_at", "single_use", "consumed"],
+      "properties": {
+        "effect_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "expires_at": {"type": "string", "format": "date-time"},
+        "single_use": {"type": "boolean"},
+        "consumed": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "session": {
+      "type": "object",
+      "properties": {
+        "history_actions": {"type": "array", "items": {"type": "string"}},
+        "prohibited_compositions": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "items": {"type": "string"}
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "grant": {
+      "type": "object",
+      "required": ["id", "issuer", "subject", "parent_id", "actions", "resources", "constraints", "valid_from", "valid_until", "policy_epoch", "evidence"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "issuer": {"type": "string", "minLength": 1},
+        "subject": {"type": "string", "minLength": 1},
+        "parent_id": {"type": ["string", "null"]},
+        "actions": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+        "resources": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+        "constraints": {
+          "type": "object",
+          "properties": {
+            "max_amount": {"type": "number", "minimum": 0},
+            "budget": {"type": "number", "minimum": 0},
+            "destinations": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+            "data_domains": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+            "purpose_code": {"type": "string"},
+            "max_delegation_depth": {"type": "integer", "minimum": 0}
+          },
+          "additionalProperties": false
+        },
+        "valid_from": {"type": "string", "format": "date-time"},
+        "valid_until": {"type": "string", "format": "date-time"},
+        "policy_epoch": {"type": "integer", "minimum": 0},
+        "evidence": {
+          "type": "object",
+          "required": ["issuer", "subject", "parent_id", "authenticator"],
+          "properties": {
+            "issuer": {"type": "string"},
+            "subject": {"type": "string"},
+            "parent_id": {"type": ["string", "null"]},
+            "authenticator": {"type": "string", "minLength": 1}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "request": {
+      "type": "object",
+      "required": ["executor", "action", "resource", "parameters", "execution_time", "context"],
+      "properties": {
+        "executor": {"type": "string"},
+        "action": {"type": "string"},
+        "resource": {"type": "string"},
+        "parameters": {"type": "object"},
+        "execution_time": {"type": "string", "format": "date-time"},
+        "context": {
+          "type": "object",
+          "properties": {
+            "amount": {"type": "number", "minimum": 0},
+            "destination": {"type": "string"},
+            "data_domain": {"type": "string"},
+            "purpose_code": {"type": "string"}
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

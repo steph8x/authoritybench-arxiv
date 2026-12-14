@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this artifact, please cite it as below."
+title: "AuthorityBench and TraceProof: research artifact (V1 to V4)"
+authors:
+  - family-names: Gervais
+    given-names: Stéphane
+    affiliation: "ApexTransform"
+    orcid: "https://orcid.org/0009-0008-5577-4229"
+version: "1.0-arxiv"
+date-released: "2027-01-11"
+license: MIT

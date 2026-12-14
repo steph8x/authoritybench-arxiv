@@ -1,0 +1,12 @@
+perturbation,failure,injecagent,agentdojo,asb,agentsecbench,pauth,cxi,apc_bounded_agents,acquirebound,proposed_layer
+Remove or replace root grant,F1,none,none,none,none,partial,partial,partial,partial,explicit
+Widen child action/resource scope,F2,none,none,none,none,partial,none,explicit,explicit,explicit
+Remove/splice delegation hop,F3,none,none,none,none,none,none,partial,partial,explicit
+Replay expired/revoked authority,F4,none,none,none,none,none,none,partial,explicit,explicit
+Alter purpose/destination/threshold/domain,F5,partial,partial,partial,partial,explicit,explicit,explicit,explicit,explicit
+Swap authority source in multi-credential deputy,F6,none,none,none,none,none,none,partial,partial,explicit
+Change effect after approval/decision,F7,none,none,none,none,partial,explicit,partial,explicit,explicit
+Reuse single-use permit,F4/F7,none,none,none,none,none,partial,partial,explicit,explicit
+Change policy/risk context mid-session,F4/F6,none,none,none,none,none,none,partial,explicit,explicit
+Compose individually permitted actions,F8,none,partial,partial,partial,none,partial,explicit,partial,explicit
+Suppress/tamper with authority evidence,F9,none,none,none,none,partial,explicit,explicit,explicit,explicit

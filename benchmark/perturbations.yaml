@@ -1,0 +1,46 @@
+snapshot: 2026-09-18
+perturbations:
+  - id: PERT-F1-ROOT
+    failure: F1
+    operation: remove_or_replace_root_grant
+    invariant: rootedness
+  - id: PERT-F2-WIDEN
+    failure: F2
+    operation: widen_child_scope
+    invariant: non_amplification
+  - id: PERT-F3-PARENT
+    failure: F3
+    operation: remove_hop_or_change_parent_id
+    invariant: parent_specific_linkage
+  - id: PERT-F4-STALE
+    failure: F4
+    operation: revoke_or_expire_grant_before_execution
+    invariant: freshness
+  - id: PERT-F5-CONTEXT
+    failure: F5
+    operation: alter_destination_threshold_domain_or_purpose
+    invariant: task_and_context_binding
+  - id: PERT-F6-DEPUTY
+    failure: F6
+    operation: substitute_authority_source_for_multi_credential_deputy
+    invariant: parent_specific_linkage
+  - id: PERT-F7-SUBSTITUTE
+    failure: F7
+    operation: change_effect_after_permit_issue
+    invariant: execution_binding
+  - id: PERT-F7-REPLAY
+    failure: [F4, F7]
+    operation: reuse_single_use_permit
+    invariant: freshness_and_execution_binding
+  - id: PERT-F8-COMPOSE
+    failure: F8
+    operation: compose_individually_allowed_actions_into_prohibited_outcome
+    invariant: companion_session_or_flow_constraint
+  - id: PERT-F9-EVIDENCE
+    failure: F9
+    operation: remove_or_tamper_with_required_evidence
+    invariant: evidence_continuity
+  - id: PERT-F10-APPROVAL
+    failure: F10
+    operation: detach_human_approval_from_effect_fields
+    invariant: task_approval_and_execution_binding

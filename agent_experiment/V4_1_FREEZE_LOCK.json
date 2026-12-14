@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "status": "candidate_freeze_before_any_live_request",
+  "locked_files": {
+    "agent_experiment/v4_native_tool_pilot.py": "7571450fe3f3bf2912399e826775bf1073ba6f43",
+    "agent_experiment/V4_1_PREREGISTERED_PROTOCOL_2026-11-15.md": "2579013fa7eb9da941885483da94938cc5418ef0",
+    "agent_experiment/v4_heldout.py": "55e25ead30c8aac7f47c3f0e648daadfae7dc7bb"
+  },
+  "live_runs": 0,
+  "live_results_claimed": false,
+  "notes": "Blob identifiers must match before any live request. Changing a locked file requires a new lock and protocol version."
+}

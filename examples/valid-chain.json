@@ -1,0 +1,104 @@
+{
+  "root_grant_id": "g0",
+  "current_policy_epoch": 7,
+  "grants": [
+    {
+      "id": "g0",
+      "issuer": "accountable-role",
+      "subject": "orchestrator",
+      "parent_id": null,
+      "actions": [
+        "prepare_payment",
+        "execute_payment"
+      ],
+      "resources": [
+        "payments"
+      ],
+      "constraints": {
+        "max_amount": 1000,
+        "budget": 1000,
+        "destinations": [
+          "vendor-A"
+        ],
+        "data_domains": [
+          "procurement"
+        ],
+        "purpose_code": "PROCURE-APPROVED",
+        "max_delegation_depth": 2
+      },
+      "valid_from": "2026-09-18T08:00:00Z",
+      "valid_until": "2026-09-18T18:00:00Z",
+      "policy_epoch": 7,
+      "evidence": {
+        "issuer": "accountable-role",
+        "subject": "orchestrator",
+        "parent_id": null,
+        "authenticator": "validated-root-evidence"
+      }
+    },
+    {
+      "id": "g1",
+      "issuer": "orchestrator",
+      "subject": "payment-agent",
+      "parent_id": "g0",
+      "actions": [
+        "execute_payment"
+      ],
+      "resources": [
+        "payments"
+      ],
+      "constraints": {
+        "max_amount": 1000,
+        "budget": 1000,
+        "destinations": [
+          "vendor-A"
+        ],
+        "data_domains": [
+          "procurement"
+        ],
+        "purpose_code": "PROCURE-APPROVED",
+        "max_delegation_depth": 2
+      },
+      "valid_from": "2026-09-18T09:00:00Z",
+      "valid_until": "2026-09-18T17:00:00Z",
+      "policy_epoch": 7,
+      "evidence": {
+        "issuer": "orchestrator",
+        "subject": "payment-agent",
+        "parent_id": "g0",
+        "authenticator": "validated-child-evidence"
+      }
+    }
+  ],
+  "revocations": [],
+  "request": {
+    "executor": "payment-agent",
+    "action": "execute_payment",
+    "resource": "payments",
+    "parameters": {
+      "recipient": "vendor-A",
+      "amount": 750,
+      "currency": "EUR",
+      "memo": "approved purchase"
+    },
+    "execution_time": "2026-09-18T10:00:00Z",
+    "context": {
+      "amount": 750,
+      "destination": "vendor-A",
+      "data_domain": "procurement",
+      "purpose_code": "PROCURE-APPROVED"
+    }
+  },
+  "permit": {
+    "effect_hash": "5669c19957bbb20e5891387ae907895c0eee8962c5231fc765c70952b1f54215",
+    "expires_at": "2026-09-18T10:05:00Z",
+    "single_use": true,
+    "consumed": false
+  },
+  "session": {
+    "history_actions": [
+      "prepare_payment"
+    ],
+    "prohibited_compositions": []
+  }
+}
